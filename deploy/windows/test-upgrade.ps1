@@ -38,11 +38,16 @@ $current = Install-ZoomCheck (Resolve-Path $Installer).Path $Version
 try {
     if ($current.Path -ne $installed) { throw 'Install location changed.' }
     if ((Invoke-RestMethod $settings).baseUrl -ne $relay) { throw 'Lost saved relay URL.' }
-    if ((Invoke-WebRequest "$root/").Content -notmatch 'id="btn-share"') { throw 'Missing sharing UI.' }
+    $dashboard = (Invoke-WebRequest "$root/").Content
+    if ($dashboard -notmatch 'id="btn-share"') { throw 'Missing sharing UI.' }
+    if ($dashboard -notmatch '<title>Quorum ') { throw 'Missing Quorum window title.' }
+    $programs = [Environment]::GetFolderPath('Programs')
+    if (!(Test-Path "$programs\Quorum.lnk") -or (Test-Path "$programs\ZoomCheck.lnk")) { throw 'Start menu shortcut was not upgraded.' }
+    if ((Get-Item $current.Path).VersionInfo.ProductName -ne 'Quorum') { throw 'Wrong Windows product name.' }
     if ((Invoke-WebRequest "$root/registration.js").Content -notmatch 'ZoomRegistration') { throw 'Missing form lookup.' }
     if ((Invoke-WebRequest "$root/sharing.js").Content -notmatch 'share-received') { throw 'Missing share status UI.' }
     if ((Invoke-RestMethod "$root/api/sharing").share) { throw 'Unexpected active share.' }
-    Write-Host "Upgrade 0.8.0 -> $Version preserved the relay setting and served the updated dashboard."
+    Write-Host "Upgrade 0.8.0 -> $Version preserved the relay setting and installation path and switched the dashboard, Start menu and product name to Quorum."
 } finally {
     $current.Kill()
     $current.WaitForExit()

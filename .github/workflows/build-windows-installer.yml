@@ -294,6 +294,6 @@ jobs:
           "${{ env.PORTABLE_PATH }}" `
           "${{ env.CHECKSUM_PATH }}" `
           --target $env:RELEASE_TARGET `
-          --title "ZoomCheck $env:RELEASE_TAG" `
+          --title "Quorum $env:RELEASE_TAG" `
           @notesArgs `
           --latest

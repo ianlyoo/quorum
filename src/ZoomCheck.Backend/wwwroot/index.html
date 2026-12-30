@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" id="theme-color" content="#f5f7fb" />
-  <title>ZoomCheck 회의 출석 대시보드</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231264d8'/%3E%3Cpath d='M16 18h32L27 46h21' fill='none' stroke='white' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>Quorum 회의 출석 대시보드</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231264d8'/%3E%3Cpath d='M46 32a14 16 0 1 1-28 0a14 16 0 1 1 28 0M36 38l13 13' fill='none' stroke='white' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>
     (function () {
       try {
@@ -26,8 +26,8 @@
   <a class="skip-link" href="#activity-panel" data-i18n="skip_to_activity">최근 활동으로 이동</a>
 
   <header class="topbar">
-    <div class="brand" aria-label="ZoomCheck">
-      <span class="brand-primary">Zoom</span><span>Check</span>
+    <div class="brand" aria-label="Quorum">
+      <span class="brand-primary">Quorum</span>
     </div>
 
     <label class="meeting-field" for="meeting-id">
@@ -205,7 +205,7 @@
   <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
     <form method="dialog" class="settings-shell">
       <header class="settings-header">
-        <div><p data-i18n="settings_header_desc">ZoomCheck 운영 설정</p><h2 id="settings-title" data-i18n="settings_title">설정</h2></div>
+        <div><p data-i18n="settings_header_desc">Quorum 운영 설정</p><h2 id="settings-title" data-i18n="settings_title">설정</h2></div>
         <button type="submit" class="btn icon-button" aria-label="설정 닫기" data-i18n-aria="settings_close_aria" data-i18n="close">닫기</button>
       </header>
       <div class="settings-content">
@@ -360,7 +360,7 @@
     <div class="tutorial-shell">
       <header class="tutorial-header">
         <div>
-          <h2 class="tutorial-brand" id="tutorial-title" data-i18n="tutorial_title">ZoomCheck 시작 안내</h2>
+          <h2 class="tutorial-brand" id="tutorial-title" data-i18n="tutorial_title">Quorum 시작 안내</h2>
           <strong id="tutorial-progress-text">1 / 6</strong>
         </div>
         <button type="button" class="btn icon-button" id="btn-close-tutorial" aria-label="사용법 닫기" data-i18n-aria="tutorial_close_aria" data-i18n="close">닫기</button>
@@ -391,8 +391,8 @@
           <div class="tutorial-copy">
             <span class="tutorial-kicker" data-i18n="tutorial_s1_kicker">명단 등록 후</span>
             <h2 data-i18n="tutorial_s1_title">회의 ID와 권한을 확인하세요</h2>
-            <p data-i18n="tutorial_s1_p">Zoom 회의에는 <strong>호스트 또는 공동호스트</strong>로 들어가고, ZoomCheck 상단에 회의 ID를 입력합니다. 숫자 사이 공백은 자동으로 정리됩니다.</p>
-            <ul><li data-i18n="tutorial_s1_li1">회의를 진행하는 PC와 ZoomCheck PC가 달라도 됩니다.</li><li data-i18n="tutorial_s1_li2">Pro 계정은 회의 안의 ZoomCheck 앱으로 참가자를 가져옵니다.</li></ul>
+            <p data-i18n="tutorial_s1_p">Zoom 회의에는 <strong>호스트 또는 공동호스트</strong>로 들어가고, Quorum 상단에 회의 ID를 입력합니다. 숫자 사이 공백은 자동으로 정리됩니다.</p>
+            <ul><li data-i18n="tutorial_s1_li1">회의를 진행하는 PC와 Quorum PC가 달라도 됩니다.</li><li data-i18n="tutorial_s1_li2">Pro 계정은 회의 안의 ZoomCheck 앱으로 참가자를 가져옵니다.</li></ul>
           </div>
         </section>
 
@@ -482,7 +482,7 @@
   </dialog>
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
   <div class="busy" id="busy" hidden role="status" aria-live="polite"><span class="spinner"></span><span id="busy-text" data-i18n="busy_processing">처리 중…</span></div>
-  <script src="locales.js?v=0.8.0"></script>
+  <script src="locales.js?v=0.8.1"></script>
   <script src="registration.js?v=0.8.0"></script>
   <script src="app.js?v=0.8.0"></script>
   <script src="sharing.js"></script>

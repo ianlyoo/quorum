@@ -1,4 +1,4 @@
-/* ZoomCheck UI Localizations (Korean, English, Spanish) */
+/* Quorum UI Localizations (Korean, English, Spanish) */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
@@ -39,7 +39,7 @@
     share_busy: "요청을 처리하고 있어요.",
     share_all: "전체 그룹",
     // Topbar & Navigation
-    app_title: 'ZoomCheck 회의 출석 대시보드',
+    app_title: 'Quorum 회의 출석 대시보드',
     skip_to_search: '참가자 검색으로 이동',
     skip_to_activity: '최근 활동으로 이동',
     meeting_id: '회의 ID',
@@ -175,7 +175,7 @@
     busy_processing: '처리 중…',
 
     // Settings Modal
-    settings_header_desc: 'ZoomCheck 운영 설정',
+    settings_header_desc: 'Quorum 운영 설정',
     settings_title: '설정',
     settings_group_prep: '명단·회의 준비',
     settings_roster_title: 'Excel 명단',
@@ -216,7 +216,7 @@
     relay_health_request_failed: '연결 확인 요청에 실패했습니다 — {error}',
     relay_note_configured: '릴레이가 바로 적용되어 있습니다. 저장한 주소는 이 PC에서 업데이트 후에도 유지됩니다.',
     relay_note_unconfigured: 'HTTPS 릴레이 주소를 저장하면 재시작 없이 바로 적용됩니다. 기존 직접 HTTPS 주소도 사용할 수 있습니다.',
-    relay_note_restart: '저장 완료. ZoomCheck를 다시 실행한 뒤 새 페어링 코드를 만드세요.',
+    relay_note_restart: '저장 완료. Quorum을 다시 실행한 뒤 새 페어링 코드를 만드세요.',
     relay_note_load_failed: '릴레이 설정을 읽지 못했습니다 — {error}',
     relay_save_busy: '릴레이 주소를 저장하는 중…',
     relay_save_ok_title: '릴레이 주소 저장 완료',
@@ -277,7 +277,7 @@
     btn_settings_done: '설정 완료',
 
     // Tutorial Modal
-    tutorial_title: 'ZoomCheck 시작 안내',
+    tutorial_title: 'Quorum 시작 안내',
     btn_skip_tutorial: '건너뛰기',
     btn_tutorial_back: '이전',
     btn_tutorial_next: '다음',
@@ -289,8 +289,8 @@
     tutorial_s0_li2: '조별 실습은 조·분반·그룹·팀·반 열 중 하나를 추가하세요.',
     tutorial_s1_kicker: '명단 등록 후',
     tutorial_s1_title: '회의 ID와 권한을 확인하세요',
-    tutorial_s1_p: 'Zoom 회의에는 호스트 또는 공동호스트로 들어가고, ZoomCheck 상단에 회의 ID를 입력합니다. 숫자 사이 공백은 자동으로 정리됩니다.',
-    tutorial_s1_li1: '회의를 진행하는 PC와 ZoomCheck PC가 달라도 됩니다.',
+    tutorial_s1_p: 'Zoom 회의에는 호스트 또는 공동호스트로 들어가고, Quorum 상단에 회의 ID를 입력합니다. 숫자 사이 공백은 자동으로 정리됩니다.',
+    tutorial_s1_li1: '회의를 진행하는 PC와 Quorum PC가 달라도 됩니다.',
     tutorial_s1_li2: 'Pro 계정은 회의 안의 ZoomCheck 앱으로 참가자를 가져옵니다.',
     tutorial_s2_kicker: '설정 → Zoom 앱 (Pro) 페어링',
     tutorial_s2_title: '6자리 코드로 회의와 연결하세요',
@@ -458,7 +458,7 @@
     roster_err_server_message: '명단 파일을 처리하지 못했습니다.',
     roster_err_server_hint: '잠시 후 다시 시도하거나 Excel에서 .xlsx 형식으로 다시 저장해 올려 주세요.',
     roster_err_offline_title: '로컬 백엔드에 연결할 수 없습니다',
-    roster_err_offline_message: 'ZoomCheck 앱이 실행 중인지 확인한 뒤 다시 시도해 주세요.',
+    roster_err_offline_message: 'Quorum 앱이 실행 중인지 확인한 뒤 다시 시도해 주세요.',
     meeting_id_required: '회의 ID가 필요합니다',
     meeting_id_required_note: '상단에 Zoom 회의 ID를 입력하세요.',
     sync_error_default: '일시적으로 연결할 수 없습니다. 기존 출석은 유지됩니다.',
@@ -818,8 +818,8 @@
     vision_error_not_running: 'AI 카메라 확인이 꺼져 있어요. 최신 상태를 불러왔어요.',
     vision_error_paused: '일시정지 중에는 지금 확인을 쓸 수 없어요.',
     vision_error_not_found: '이 문구를 찾지 못했어요. 목록을 다시 불러왔어요.',
-    vision_error_network: '백엔드에 연결하지 못했어요. ZoomCheck가 실행 중인지 확인해 주세요.',
-    vision_error_invalid_settings: 'vision.json 설정에 문제가 있어 시작할 수 없어요. 고친 뒤 ZoomCheck를 다시 시작해 주세요.',
+    vision_error_network: '백엔드에 연결하지 못했어요. Quorum이 실행 중인지 확인해 주세요.',
+    vision_error_invalid_settings: 'vision.json 설정에 문제가 있어 시작할 수 없어요. 고친 뒤 Quorum을 다시 시작해 주세요.',
     vision_settings_problem: '설정 문제: {detail}',
     vision_detail_sample: '타일 {tiles} · 명단 일치 {matched} · 명단에 없음 {unmatched} · 판독 불가 {unreadable} · {seconds}초',
     vision_detail_error: '실패: {error}',
@@ -877,7 +877,7 @@
     share_busy: "Working…",
     share_all: "All groups",
     // Topbar & Navigation
-    app_title: 'ZoomCheck Meeting Attendance Dashboard',
+    app_title: 'Quorum Meeting Attendance Dashboard',
     skip_to_search: 'Skip to participant search',
     skip_to_activity: 'Skip to recent activity',
     meeting_id: 'Meeting ID',
@@ -1013,7 +1013,7 @@
     busy_processing: 'Processing…',
 
     // Settings Modal
-    settings_header_desc: 'ZoomCheck Operation Settings',
+    settings_header_desc: 'Quorum Operation Settings',
     settings_title: 'Settings',
     settings_group_prep: 'Roster & Meeting Preparation',
     settings_roster_title: 'Excel Roster',
@@ -1054,7 +1054,7 @@
     relay_health_request_failed: 'Could not run connection check — {error}',
     relay_note_configured: 'Relay is active now. The saved URL persists on this PC across updates.',
     relay_note_unconfigured: 'Save an HTTPS relay URL to apply it immediately without restarting. Direct HTTPS mode also remains available.',
-    relay_note_restart: 'Saved. Restart ZoomCheck before creating a new pairing code.',
+    relay_note_restart: 'Saved. Restart Quorum before creating a new pairing code.',
     relay_note_load_failed: 'Could not load relay settings — {error}',
     relay_save_busy: 'Saving relay URL…',
     relay_save_ok_title: 'Relay URL saved',
@@ -1115,7 +1115,7 @@
     btn_settings_done: 'Done',
 
     // Tutorial Modal
-    tutorial_title: 'ZoomCheck Getting Started Guide',
+    tutorial_title: 'Quorum Getting Started Guide',
     btn_skip_tutorial: 'Skip',
     btn_tutorial_back: 'Back',
     btn_tutorial_next: 'Next',
@@ -1127,8 +1127,8 @@
     tutorial_s0_li2: 'For group work, add a Group / Team / Class column.',
     tutorial_s1_kicker: 'After Uploading Roster',
     tutorial_s1_title: 'Check Meeting ID and Role',
-    tutorial_s1_p: 'Join the Zoom meeting as host or co-host, then enter the meeting ID at the top of ZoomCheck. Spaces are stripped automatically.',
-    tutorial_s1_li1: 'The ZoomCheck PC can be different from the PC running Zoom.',
+    tutorial_s1_p: 'Join the Zoom meeting as host or co-host, then enter the meeting ID at the top of Quorum. Spaces are stripped automatically.',
+    tutorial_s1_li1: 'The Quorum PC can be different from the PC running Zoom.',
     tutorial_s1_li2: 'Pro accounts retrieve participants via the in-meeting ZoomCheck app.',
     tutorial_s2_kicker: 'Settings → Zoom App (Pro) Pairing',
     tutorial_s2_title: 'Connect via 6-Digit Code',
@@ -1296,7 +1296,7 @@
     roster_err_server_message: 'The server could not process the roster file.',
     roster_err_server_hint: 'Try again shortly, or re-save the file in Excel as an Excel Workbook (.xlsx).',
     roster_err_offline_title: 'Cannot connect to the local backend',
-    roster_err_offline_message: 'Check that ZoomCheck is running and try again.',
+    roster_err_offline_message: 'Check that Quorum is running and try again.',
     meeting_id_required: 'Meeting ID required',
     meeting_id_required_note: 'Enter the Zoom meeting ID above.',
     sync_error_default: 'Temporarily unable to connect. Previous attendance is kept.',
@@ -1656,8 +1656,8 @@
     vision_error_not_running: 'Vision assist is off. Loaded the latest status.',
     vision_error_paused: 'Check now is not available while paused.',
     vision_error_not_found: 'Couldn\'t find that draft. The list was reloaded.',
-    vision_error_network: 'Couldn\'t reach the backend. Check that ZoomCheck is running.',
-    vision_error_invalid_settings: 'Can\'t start: vision.json has a problem. Fix it and restart ZoomCheck.',
+    vision_error_network: 'Couldn\'t reach the backend. Check that Quorum is running.',
+    vision_error_invalid_settings: 'Can\'t start: vision.json has a problem. Fix it and restart Quorum.',
     vision_settings_problem: 'Settings problem: {detail}',
     vision_detail_sample: 'Tiles {tiles} · matched {matched} · not on roster {unmatched} · unreadable {unreadable} · {seconds} s',
     vision_detail_error: 'Failed: {error}',
@@ -1715,7 +1715,7 @@
     share_busy: "Procesando…",
     share_all: "Todos los grupos",
     // Topbar & Navigation
-    app_title: 'ZoomCheck Panel de Asistencia en Reuniones',
+    app_title: 'Quorum Panel de Asistencia en Reuniones',
     skip_to_search: 'Ir al buscador de participantes',
     skip_to_activity: 'Ir a la actividad reciente',
     meeting_id: 'ID de reunión',
@@ -1851,7 +1851,7 @@
     busy_processing: 'Procesando…',
 
     // Settings Modal
-    settings_header_desc: 'Configuración operativa de ZoomCheck',
+    settings_header_desc: 'Configuración operativa de Quorum',
     settings_title: 'Configuración',
     settings_group_prep: 'Preparación de padrón y reunión',
     settings_roster_title: 'Padrón en Excel',
@@ -1892,7 +1892,7 @@
     relay_health_request_failed: 'No se pudo comprobar la conexión — {error}',
     relay_note_configured: 'El relay está activo ahora. La dirección guardada se conserva en esta PC tras las actualizaciones.',
     relay_note_unconfigured: 'Guarda una URL de relay HTTPS para aplicarla al instante sin reiniciar. El modo HTTPS directo también sigue disponible.',
-    relay_note_restart: 'Guardado. Reinicia ZoomCheck antes de crear un nuevo código.',
+    relay_note_restart: 'Guardado. Reinicia Quorum antes de crear un nuevo código.',
     relay_note_load_failed: 'No se pudo cargar la configuración del relay — {error}',
     relay_save_busy: 'Guardando la dirección del relay…',
     relay_save_ok_title: 'Dirección del relay guardada',
@@ -1953,7 +1953,7 @@
     btn_settings_done: 'Listo',
 
     // Tutorial Modal
-    tutorial_title: 'Guía de inicio rápido de ZoomCheck',
+    tutorial_title: 'Guía de inicio rápido de Quorum',
     btn_skip_tutorial: 'Saltear',
     btn_tutorial_back: 'Anterior',
     btn_tutorial_next: 'Siguiente',
@@ -1965,8 +1965,8 @@
     tutorial_s0_li2: 'Para trabajar por grupos, añade una columna Grupo, Comisión o Equipo.',
     tutorial_s1_kicker: 'Tras subir la lista',
     tutorial_s1_title: 'Revisa el ID de la reunión y tus permisos',
-    tutorial_s1_p: 'Entra en la reunión de Zoom como anfitrión o coanfitrión. Escribe el ID de la reunión en la parte superior de ZoomCheck. Los espacios entre cifras se eliminan automáticamente.',
-    tutorial_s1_li1: 'Puedes organizar la reunión y usar ZoomCheck en equipos distintos.',
+    tutorial_s1_p: 'Entra en la reunión de Zoom como anfitrión o coanfitrión. Escribe el ID de la reunión en la parte superior de Quorum. Los espacios entre cifras se eliminan automáticamente.',
+    tutorial_s1_li1: 'Puedes organizar la reunión y usar Quorum en equipos distintos.',
     tutorial_s1_li2: 'Las cuentas Pro obtienen los participantes a través de la app ZoomCheck dentro de la reunión.',
     tutorial_s2_kicker: 'Configuración → Vincular la aplicación de Zoom (Pro)',
     tutorial_s2_title: 'Conecta la reunión con un código de 6 dígitos',
@@ -2134,7 +2134,7 @@
     roster_err_server_message: 'El servidor no pudo procesar el archivo de la lista.',
     roster_err_server_hint: 'Vuelve a intentarlo en unos momentos o guárdalo de nuevo en Excel como libro (.xlsx).',
     roster_err_offline_title: 'No se puede conectar con el backend local',
-    roster_err_offline_message: 'Comprueba que ZoomCheck esté en ejecución y vuelve a intentarlo.',
+    roster_err_offline_message: 'Comprueba que Quorum esté en ejecución y vuelve a intentarlo.',
     meeting_id_required: 'Se requiere el ID de la reunión',
     meeting_id_required_note: 'Introduce el ID de la reunión de Zoom arriba.',
     sync_error_default: 'No se puede conectar en este momento. Se conserva la asistencia anterior.',
@@ -2494,8 +2494,8 @@
     vision_error_not_running: 'El asistente visual está apagado. Se cargó el estado actual.',
     vision_error_paused: 'Revisar ahora no está disponible en pausa.',
     vision_error_not_found: 'No se encontró ese borrador. Se recargó la lista.',
-    vision_error_network: 'No se pudo conectar con el backend. Comprueba que ZoomCheck esté en marcha.',
-    vision_error_invalid_settings: 'No se puede iniciar: vision.json tiene un problema. Corrígelo y reinicia ZoomCheck.',
+    vision_error_network: 'No se pudo conectar con el backend. Comprueba que Quorum esté en marcha.',
+    vision_error_invalid_settings: 'No se puede iniciar: vision.json tiene un problema. Corrígelo y reinicia Quorum.',
     vision_settings_problem: 'Problema de configuración: {detail}',
     vision_detail_sample: 'Mosaicos {tiles} · coinciden {matched} · fuera de la lista {unmatched} · ilegibles {unreadable} · {seconds} s',
     vision_detail_error: 'Error: {error}',

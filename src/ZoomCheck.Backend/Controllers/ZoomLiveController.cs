@@ -73,7 +73,7 @@ public sealed class ZoomLiveController : ControllerBase
         {
             return Problem(
                 title: "Zoom API credentials are not configured.",
-                detail: "Set ZOOMCHECK_Zoom__AccountId, ZOOMCHECK_Zoom__ClientId, and ZOOMCHECK_Zoom__ClientSecret, then restart ZoomCheck.",
+                detail: "Set ZOOMCHECK_Zoom__AccountId, ZOOMCHECK_Zoom__ClientId, and ZOOMCHECK_Zoom__ClientSecret, then restart Quorum.",
                 statusCode: StatusCodes.Status503ServiceUnavailable);
         }
 
@@ -115,7 +115,7 @@ public sealed class ZoomLiveController : ControllerBase
             HttpStatusCode.Unauthorized => (
                 StatusCodes.Status401Unauthorized,
                 "Zoom rejected the OAuth token.",
-                "Restart ZoomCheck and verify the Server-to-Server OAuth app credentials."),
+                "Restart Quorum and verify the Server-to-Server OAuth app credentials."),
             HttpStatusCode.Forbidden => (
                 StatusCodes.Status403Forbidden,
                 "Zoom API permission is missing.",

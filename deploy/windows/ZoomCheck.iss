@@ -1,7 +1,7 @@
-; ZoomCheck Windows installer.
+; Quorum Windows installer.
 ; Payload is the self-contained ZoomCheck.Backend publish output: a single
 ; executable that hosts the web dashboard and opens the browser on start.
-#define MyAppName "ZoomCheck"
+#define MyAppName "Quorum"
 #ifndef MyAppVersion
   #define MyAppVersion "0.1.0"
 #endif
@@ -19,7 +19,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\ZoomCheck
-DefaultGroupName=ZoomCheck
+DefaultGroupName={#MyAppName}
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
@@ -44,14 +44,19 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; defence; build-installer.ps1 already fails the build if any are present.
 Source: "{#MyAppPackageDir}\*"; DestDir: "{app}"; Excludes: "*.db,*.db-shm,*.db-wal,*.sqlite,*.sqlite3,*.env,.env,.env.*,*.pfx,*.p12,*.pem,*.key,*.keystore,*.jks,secrets.json,*.secrets.json,appsettings.Development.json,appsettings.Local.json,appsettings.User.json,*.log,*.xlsx,*.xls,*.csv,data\*,logs\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[InstallDelete]
+; Replace the shortcuts created by the previous installer during an upgrade.
+Type: files; Name: "{autoprograms}\ZoomCheck.lnk"; Check: FileExists(ExpandConstant('{app}\{#MyAppExeName}'))
+Type: files; Name: "{autodesktop}\ZoomCheck.lnk"; Tasks: desktopicon; Check: FileExists(ExpandConstant('{app}\{#MyAppExeName}'))
+
 [Icons]
-Name: "{autoprograms}\ZoomCheck"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\ZoomCheck"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
 ; Interactive installs offer the launch checkbox; silent automatic updates
 ; relaunch the dashboard without waiting on a checkbox that is not displayed.
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch ZoomCheck dashboard"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName} dashboard"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\{#MyAppExeName}"; Flags: nowait skipifnotsilent
 
 [Code]

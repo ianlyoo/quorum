@@ -12,7 +12,7 @@ using ZoomCheck.Backend.Options;
 namespace ZoomCheck.Backend.Services;
 
 /// <summary>
-/// Checks GitHub Releases for a newer ZoomCheck build, downloads the single
+/// Checks GitHub Releases for a newer Quorum build, downloads the single
 /// approved installer asset plus its published SHA-256 list, and only ever
 /// launches an installer whose hash matched. Network failures are recorded and
 /// reported but never thrown at the host.
@@ -155,7 +155,7 @@ public sealed class UpdateService
                 Availability = isNewer ? UpdateAvailability.UpdateAvailable : UpdateAvailability.UpToDate,
                 Message = isNewer
                     ? string.Create(CultureInfo.InvariantCulture, $"Version {release.Version} is available.")
-                    : "ZoomCheck is up to date."
+                    : "Quorum is up to date."
             });
 
             if (!isNewer)
@@ -259,7 +259,7 @@ public sealed class UpdateService
                     VerifiedSha256 = null,
                     Message = "The staged installer failed re-verification and was discarded."
                 });
-                _logger.LogError("Staged ZoomCheck installer failed SHA-256 re-verification; it was deleted.");
+                _logger.LogError("Staged Quorum installer failed SHA-256 re-verification; it was deleted.");
                 return new UpdateInstallResponse(false, null, false, "The staged installer failed verification.");
             }
 
@@ -275,7 +275,7 @@ public sealed class UpdateService
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Could not launch the ZoomCheck installer.");
+                _logger.LogError(ex, "Could not launch the Quorum installer.");
                 return new UpdateInstallResponse(false, snapshot.VerifiedVersion.ToString(), false,
                     "The installer could not be started.");
             }
@@ -298,7 +298,7 @@ public sealed class UpdateService
                 snapshot.VerifiedVersion.ToString(),
                 shutdownRequested,
                 shutdownRequested
-                    ? "The installer is running and ZoomCheck will close shortly."
+                    ? "The installer is running and Quorum will close shortly."
                     : "The installer is running.");
         }
         finally
@@ -368,7 +368,7 @@ public sealed class UpdateService
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException
                                    or InvalidOperationException or UnauthorizedAccessException)
         {
-            _logger.LogWarning(ex, "Downloading the ZoomCheck update failed.");
+            _logger.LogWarning(ex, "Downloading the Quorum update failed.");
             return Mutate(state => state with
             {
                 DownloadState = UpdateDownloadState.Failed,
@@ -402,7 +402,7 @@ public sealed class UpdateService
 
         var size = new FileInfo(installerPath).Length;
         _logger.LogInformation(
-            "Verified ZoomCheck {Version} installer ({SizeBytes} bytes) and staged it for install.",
+            "Verified Quorum {Version} installer ({SizeBytes} bytes) and staged it for install.",
             release.Version.ToString(),
             size);
 
@@ -666,7 +666,7 @@ public sealed class UpdateService
                 _logger.LogDebug(ex, "Update shutdown delay was interrupted.");
             }
 
-            _logger.LogInformation("Stopping ZoomCheck so the update installer can replace files in use.");
+            _logger.LogInformation("Stopping Quorum so the update installer can replace files in use.");
             _lifetime.StopApplication();
         });
     }
