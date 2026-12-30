@@ -1,12 +1,16 @@
-# ZoomCheck
+# Quorum
 
-Windows에서 Excel 명단과 진행 중인 Zoom 회의 참가자를 공식 Zoom API로 대조하는 로컬 웹 대시보드입니다. Business용 Dashboard API와 Pro에서도 사용할 수 있는 회의 내 Zoom App 연결을 함께 지원합니다.
+Quorum은 엑셀 명단과 줌 회의 참가자를 실시간으로 대조해요. 이름이 불분명하거나 중복 접속한 사람을 확인하고, 링크 하나로 직원에게 읽기 전용 출석 현황을 공유할 수 있어요.
+
+[윈도우용 다운로드](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0) · [프로젝트 소개](https://ianlyoo.github.io/quorum/)
+
+ZoomCheck의 새 이름은 Quorum이에요. 0.8.0에서는 `ZoomCheck-Setup-x64.exe`를 설치한 뒤 시작 메뉴에서 **ZoomCheck**를 열어 주세요.
 
 [English](README.md) · [Español](README.es.md) · [Windows 실회의 테스트](docs/windows-live-test-ko.md) · [Code signing policy](CODE_SIGNING.md) · [MIT License](LICENSE)
 
-[![CI](https://github.com/ianlyoo/zoomcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/ianlyoo/zoomcheck/actions/workflows/ci.yml)
-[![Windows build](https://github.com/ianlyoo/zoomcheck/actions/workflows/build-windows-installer.yml/badge.svg)](https://github.com/ianlyoo/zoomcheck/actions/workflows/build-windows-installer.yml)
-[![Latest release](https://img.shields.io/github/v/release/ianlyoo/zoomcheck)](https://github.com/ianlyoo/zoomcheck/releases/latest)
+[![CI](https://github.com/ianlyoo/quorum/actions/workflows/ci.yml/badge.svg)](https://github.com/ianlyoo/quorum/actions/workflows/ci.yml)
+[![Windows build](https://github.com/ianlyoo/quorum/actions/workflows/build-windows-installer.yml/badge.svg)](https://github.com/ianlyoo/quorum/actions/workflows/build-windows-installer.yml)
+[![Latest release](https://img.shields.io/github/v/release/ianlyoo/quorum)](https://github.com/ianlyoo/quorum/releases/latest)
 
 출석은 공식 Zoom API로만 확인합니다. Business 계정은 공식 Zoom Dashboard API를 조회하고, Pro 경로는 호스트·공동호스트가 회의 안에서 연 Zoom App SDK의 참가자 목록을 사용합니다. 기본으로 꺼져 있는 선택형 [비전 모듈](docs/vision.ko.md)은 운영자 자신의 화면 영역(또는 이미지 폴더)만 읽고, Zoom을 클릭·입력 등으로 조작하지 않습니다.
 

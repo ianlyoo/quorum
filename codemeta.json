@@ -1,14 +1,14 @@
 {
   "@context": "https://doi.org/10.5438/crossref",
   "@type": "SoftwareSourceCode",
-  "name": "zoomcheck",
-  "description": "Zoom attendance dashboard — match rosters with review queue and webhook-ready backend for large meeting automation.",
-  "version": "0.1.0",
+  "name": "Quorum",
+  "description": "Match an Excel roster to a live Zoom meeting, review uncertain names and share attendance with staff through one read-only link.",
+  "version": "0.8.0",
   "license": "https://spdx.org/licenses/MIT",
-  "codeRepository": "https://github.com/ianlyoo/zoomcheck",
-  "url": "https://github.com/ianlyoo/zoomcheck",
-  "homepage": "https://ianlyoo.github.io/zoomcheck/",
-  "issueTracker": "https://github.com/ianlyoo/zoomcheck/issues",
+  "codeRepository": "https://github.com/ianlyoo/quorum",
+  "url": "https://github.com/ianlyoo/quorum",
+  "homepage": "https://ianlyoo.github.io/quorum/",
+  "issueTracker": "https://github.com/ianlyoo/quorum/issues",
   "author": [
     {
       "@type": "Person",
@@ -34,13 +34,13 @@
     "education-tools",
     "meeting-automation",
     "roster-matching",
-    "webhook",
+    "live-attendance",
     "workflow-automation",
     "zoom"
   ],
   "applicationCategory": "developer-tools",
-  "operatingSystem": "Cross-platform",
-  "datePublished": "2026-08-26",
+  "operatingSystem": "Windows",
+  "datePublished": "2026-12-13",
   "dateCreated": "2026-08-26",
   "isAccessibleForFree": true
 }
