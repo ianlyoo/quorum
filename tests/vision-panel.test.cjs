@@ -729,9 +729,9 @@ const ERROR_TEXT = {
   }
 };
 const FALLBACK_TEXT = {
-  ko: ['백엔드에 연결하지 못했어요. ZoomCheck가 실행 중인지 확인해 주세요.', '요청을 처리하지 못했어요 (teapot).'],
-  en: ['Couldn\'t reach the backend. Check that ZoomCheck is running.', 'Couldn\'t complete the request (teapot).'],
-  es: ['No se pudo conectar con el backend. Comprueba que ZoomCheck esté en marcha.', 'No se pudo completar la solicitud (teapot).']
+  ko: ['백엔드에 연결하지 못했어요. Quorum이 실행 중인지 확인해 주세요.', '요청을 처리하지 못했어요 (teapot).'],
+  en: ['Couldn\'t reach the backend. Check that Quorum is running.', 'Couldn\'t complete the request (teapot).'],
+  es: ['No se pudo conectar con el backend. Comprueba que Quorum esté en marcha.', 'No se pudo completar la solicitud (teapot).']
 };
 
 for (const lang of ['ko', 'en', 'es']) {

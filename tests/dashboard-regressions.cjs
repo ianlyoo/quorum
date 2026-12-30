@@ -682,7 +682,7 @@ test('sync failure produces one visible message in the user language and hides r
   h.applyConnectionMode('business');
   const problem = {
     title: 'Zoom API credentials are not configured.',
-    detail: 'Set ZOOMCHECK_Zoom__AccountId, ZOOMCHECK_Zoom__ClientId, and ZOOMCHECK_Zoom__ClientSecret, then restart ZoomCheck.'
+    detail: 'Set ZOOMCHECK_Zoom__AccountId, ZOOMCHECK_Zoom__ClientId, and ZOOMCHECK_Zoom__ClientSecret, then restart Quorum.'
   };
 
   const sync = h.syncZoomParticipants({ silent: false });
