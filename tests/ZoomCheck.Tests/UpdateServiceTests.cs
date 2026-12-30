@@ -677,11 +677,12 @@ public sealed class UpdateServiceDependencyInjectionTests
         var downloadDir = Path.Combine(tempDir.Path, "updates");
         var installerBytes = new byte[] { 10, 20, 30, 40, 50 };
         var digest = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(installerBytes)).ToLowerInvariant();
+        Uri? releaseFeed = null;
         var feedWithAssets = """
         [
           {
-            "tag_name": "v0.7.0",
-            "name": "ZoomCheck v0.7.0",
+            "tag_name": "v0.8.1",
+            "name": "Quorum v0.8.1",
             "draft": false,
             "prerelease": false,
             "assets": [
@@ -707,6 +708,7 @@ public sealed class UpdateServiceDependencyInjectionTests
             {
                 if (request.RequestUri!.AbsolutePath.EndsWith("/releases", StringComparison.Ordinal))
                 {
+                    releaseFeed = request.RequestUri;
                     return new HttpResponseMessage(HttpStatusCode.OK)
                     {
                         Content = new StringContent(feedWithAssets, System.Text.Encoding.UTF8, "application/json")
@@ -757,7 +759,10 @@ public sealed class UpdateServiceDependencyInjectionTests
             await Task.Delay(25);
         }
 
+        Assert.Equal("https://api.github.com/repos/ianlyoo/quorum/releases", releaseFeed?.GetLeftPart(UriPartial.Path));
+        Assert.Equal("ianlyoo/quorum", new UpdateOptions().Repository);
         Assert.NotNull(status);
+        Assert.Equal("0.8.1", status.LatestVersion);
         Assert.Equal(UpdateAvailability.UpdateAvailable, status!.Availability);
         Assert.Equal(UpdateDownloadState.Verified, status.DownloadState);
         Assert.True(status.InstallerReady);
