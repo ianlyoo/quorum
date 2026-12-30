@@ -11,8 +11,8 @@ public sealed class UpdateOptions
 
     public bool Enabled { get; set; } = true;
 
-    /// <summary>owner/repo slug that publishes the signed installer.</summary>
-    public string Repository { get; set; } = "ianlyoo/zoomcheck";
+    /// <summary>owner/repo slug that publishes the Windows installer.</summary>
+    public string Repository { get; set; } = "ianlyoo/quorum";
 
     public string ApiBaseUrl { get; set; } = "https://api.github.com/";
 

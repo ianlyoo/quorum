@@ -2,9 +2,9 @@
 
 Quorum은 엑셀 명단과 줌 회의 참가자를 실시간으로 대조해요. 이름이 불분명하거나 중복 접속한 사람을 확인하고, 링크 하나로 직원에게 읽기 전용 출석 현황을 공유할 수 있어요.
 
-[윈도우용 다운로드](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0) · [프로젝트 소개](https://ianlyoo.github.io/quorum/)
+[윈도우용 다운로드](https://github.com/ianlyoo/quorum/releases/latest) · [프로젝트 소개](https://ianlyoo.github.io/quorum/)
 
-ZoomCheck의 새 이름은 Quorum이에요. 0.8.0에서는 `ZoomCheck-Setup-x64.exe`를 설치한 뒤 시작 메뉴에서 **ZoomCheck**를 열어 주세요.
+`ZoomCheck-Setup-x64.exe`를 설치한 뒤 시작 메뉴에서 **Quorum**을 열어 주세요. 0.8.0의 바로 가기에는 이전 이름인 **ZoomCheck**가 표시돼요.
 
 [English](README.md) · [Español](README.es.md) · [Windows 실회의 테스트](docs/windows-live-test-ko.md) · [Code signing policy](CODE_SIGNING.md) · [MIT License](LICENSE)
 
@@ -47,7 +47,7 @@ ZoomCheck의 새 이름은 Quorum이에요. 0.8.0에서는 `ZoomCheck-Setup-x64.
 - 기존 classic scope: `dashboard_meetings:read:admin`
 - Zoom Dashboard API 접근이 포함된 계정 권한도 필요합니다. 실제 권한이 부족하면 대시보드가 403 원인을 표시합니다.
 
-Windows PowerShell에서 자격증명을 현재 사용자 환경 변수로 한 번 저장한 뒤 ZoomCheck를 완전히 종료하고 다시 실행합니다.
+Windows PowerShell에서 자격증명을 현재 사용자 환경 변수로 한 번 저장한 뒤 Quorum을 완전히 종료하고 다시 실행합니다.
 
 ```powershell
 [Environment]::SetEnvironmentVariable("ZOOMCHECK_Zoom__AccountId", "여기에_ACCOUNT_ID", "User")
@@ -67,7 +67,7 @@ Windows PowerShell에서 자격증명을 현재 사용자 환경 변수로 한 �
 2. Zoom Marketplace에서 User-managed General App을 만들고 Meetings 제품과 Zoom App SDK를 켭니다.
 3. SDK API·이벤트는 `getSupportedJsApis`, `getMeetingContext`, `getMeetingUUID`, `getUserContext`, `getMeetingParticipants`, `onParticipantChange`, `setParticipantScreenName`을 추가합니다. Guest Mode는 참가자 목록 API를 지원하지 않으므로 켜지 않습니다. `setParticipantScreenName`을 허용하지 않으면 출석 동기화는 작동하지만 실제 회의 이름 변경 버튼은 사용할 수 없습니다. `sendMessageToChat`도 선택 항목이며, 비전 모듈의 실시간 모드가 이름 없는 안내를 회의 채팅에 올릴 때만 필요합니다.
 4. Home URL과 OAuth Redirect/Allow List에는 `https://YOUR-RELAY/zoom-app/`, Domain Allow List에는 `YOUR-RELAY`를 등록합니다.
-5. 각 Windows PC에서 **설정 → Zoom 앱 (Pro) 페어링 → 내 HTTPS 릴레이 주소**에 본인이 배포한 루트 주소를 저장합니다. ZoomCheck를 완전히 종료하고 다시 실행한 뒤 **새 페어링 코드**를 만드세요. 브라우저 새로고침만으로는 적용되지 않습니다. 공개 설치파일의 `ZoomRelay.BaseUrl`은 의도적으로 비어 있습니다.
+5. 각 Windows PC에서 **설정 → Zoom 앱 (Pro) 페어링 → 내 HTTPS 릴레이 주소**에 본인이 배포한 루트 주소를 저장합니다. Quorum을 완전히 종료하고 다시 실행한 뒤 **새 페어링 코드**를 만드세요. 브라우저 새로고침만으로는 적용되지 않습니다. 공개 설치파일의 `ZoomRelay.BaseUrl`은 의도적으로 비어 있습니다.
 
 주소는 `%LOCALAPPDATA%\ZoomCheck\config\appsettings.User.json`에 저장되어 앱 업데이트 후에도 유지됩니다. 설정 화면에서 저장한 주소와 활성화 설정이 기존 임시 환경 변수보다 우선합니다. 아직 설정 화면에서 저장하지 않은 PC는 아래의 기존 환경 변수 방식도 계속 사용할 수 있습니다.
 
@@ -87,7 +87,7 @@ Windows PowerShell에서 자격증명을 현재 사용자 환경 변수로 한 �
 ### 공동호스트 계정: 최초 1회와 매 회의
 
 - 최초 1회: 최신 Zoom Workplace 데스크톱에 로그인하고 ZoomCheck 앱을 설치·승인합니다. 조직 계정은 관리자 사전 승인이 필요할 수 있습니다.
-- 매 회의: 공동호스트 지정 확인 → Windows ZoomCheck 실행 → Excel 업로드 → 연결 모드 `자동` → 새 6자리 코드 생성 → Zoom의 **Apps → ZoomCheck**에서 코드 입력 순서로 연결합니다.
+- 매 회의: 공동호스트 지정 확인 → Windows Quorum 실행 → Excel 업로드 → 연결 모드 `자동` → 새 6자리 코드 생성 → Zoom의 **Apps → ZoomCheck**에서 코드 입력 순서로 연결합니다.
 - 앱 패널을 닫거나 새로고침하면 메모리의 세션이 사라질 수 있으므로 새 코드를 만들고 다시 연결합니다. 한 서버에서 동시에 하나의 컴패니언만 연결합니다.
 
 일반 사용자는 터널, Zoom API 키, Marketplace 앱 생성이 필요 없습니다. 설치·승인은 최초 1회이며, 매 회의에는 Excel 업로드 → 호스트/공동호스트 지정 → 6자리 코드 입력만 합니다. 코드는 10분·1회용이고 암호화 키로 쓰이지 않습니다. P-256 ECDH와 HKDF-SHA256으로 방향별 AES-256-GCM 키를 만들며 복호화는 Windows와 Zoom 컴패니언에서만 수행합니다. 기존 `ZOOMCHECK_ZoomApp__HomeUrl` 직접 HTTPS 방식과 Business Dashboard API도 고급 대체 경로로 계속 지원합니다.
@@ -98,7 +98,7 @@ Zoom Apps SDK는 앱을 실행한 본인 외 참가자의 카메라 켜짐/꺼�
 
 ## 회의 중 사용 순서
 
-1. ZoomCheck를 실행하고 실제 회의 ID를 입력합니다.
+1. Quorum을 실행하고 실제 회의 ID를 입력합니다.
 2. 이름과 번호 열이 있는 Excel 명단을 올립니다. 조별 확인이 필요하면 `조`, `분반`, `그룹`, `팀`, `반` 중 하나의 열을 추가합니다.
 3. 상단 **지금 동기화**를 눌러 현재 인원과 첫 입장 로그를 확인합니다.
 4. **자동 동기화**를 켭니다. 기본 10초를 권장합니다.

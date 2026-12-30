@@ -151,7 +151,7 @@ public sealed class ZoomAppBridgeController : ControllerBase
         {
             return Problem(
                 title: "ZoomCheck relay URL is not configured.",
-                detail: "Save your HTTPS relay URL in ZoomCheck settings, then create a new pairing code.",
+                detail: "Save your HTTPS relay URL in Quorum settings, then create a new pairing code.",
                 statusCode: StatusCodes.Status409Conflict);
         }
 
@@ -253,7 +253,7 @@ public sealed class ZoomAppBridgeController : ControllerBase
     private ObjectResult UnsafeRename()
         => Problem(
             title: "Participant name cannot be changed safely.",
-            detail: "ZoomCheck only changes a name when one active Zoom connection uniquely matches one roster person.",
+            detail: "Quorum only changes a name when one active Zoom connection uniquely matches one roster person.",
             statusCode: StatusCodes.Status409Conflict);
 
     private static bool IsHostRole(string? role)

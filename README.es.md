@@ -2,9 +2,9 @@
 
 Quorum compara tu lista de Excel con los participantes de una reunión de Zoom en vivo. Puedes revisar nombres dudosos, detectar conexiones duplicadas y compartir la asistencia con el equipo mediante un enlace de solo lectura.
 
-[Descargar para Windows](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0) · [Sitio del proyecto](https://ianlyoo.github.io/quorum/)
+[Descargar para Windows](https://github.com/ianlyoo/quorum/releases/latest) · [Sitio del proyecto](https://ianlyoo.github.io/quorum/)
 
-Quorum antes se llamaba ZoomCheck. En la versión 0.8.0, ejecuta `ZoomCheck-Setup-x64.exe` y abre **ZoomCheck** desde el menú Inicio.
+Ejecuta `ZoomCheck-Setup-x64.exe` y abre **Quorum** desde el menú Inicio. En la versión 0.8.0, el acceso directo conserva el nombre anterior, **ZoomCheck**.
 
 [English](README.md) · [한국어](README.ko.md) · [Guía de operador](docs/windows-operator-guide.md) · [Code signing policy](CODE_SIGNING.md) · [Licencia MIT](LICENSE)
 

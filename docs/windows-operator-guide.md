@@ -1,13 +1,13 @@
 # Quorum for Windows
 
-Version 0.8.0 uses the former name **ZoomCheck** in Windows and in the Zoom app.
+The Windows shortcut is **Quorum** starting with 0.8.1. The Zoom app and the 0.8.0 shortcut use the former name **ZoomCheck**.
 
 ## Beginner workflow
 
 For a detailed Korean live-meeting checklist, see [`windows-live-test-ko.md`](windows-live-test-ko.md).
 
-1. Install [`ZoomCheck-Setup-x64.exe`](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0)
-2. Double-click the **ZoomCheck** shortcut
+1. Install [`ZoomCheck-Setup-x64.exe`](https://github.com/ianlyoo/quorum/releases/latest)
+2. Double-click the **Quorum** shortcut
 3. Choose Business Server-to-Server OAuth or the Pro Zoom App bridge described in the [setup guide](../README.md), then open or join the Zoom meeting
 4. Type the meeting ID in the dashboard
 5. Choose the roster Excel file and click **명단 올리기**
@@ -33,10 +33,10 @@ The operator does not need to open a terminal or launch a second program.
 
 ## Troubleshooting
 
-### ZoomCheck says the local service could not start
+### Quorum says the local service could not start
 
-- Close ZoomCheck and open it again
-- If the message stays, reinstall ZoomCheck using the Windows installer
+- Close Quorum and open it again
+- If the message stays, reinstall Quorum using the Windows installer
 
 ### The dashboard opens but attendance does not update
 
@@ -46,7 +46,7 @@ The operator does not need to open a terminal or launch a second program.
 - Verify that the meeting is live and belongs to the OAuth app account
 - For 403 responses, verify Dashboard API access and the required scope
 - For Pro mode, confirm the companion was opened by a host/co-host, the one-time pairing code has not expired, and the central relay is reachable
-- Save the same relay root URL used by the companion in **Settings → Zoom App (Pro) pairing → My HTTPS relay URL**. Completely exit ZoomCheck, restart it, then create a new code. Saved PC settings survive upgrades and take precedence over the earlier environment-variable workaround.
+- Save the same relay root URL used by the companion in **Settings → Zoom App (Pro) pairing → My HTTPS relay URL**. Completely exit Quorum, restart it, then create a new code. Saved PC settings survive upgrades and take precedence over the earlier environment-variable workaround.
 - Assign co-host before opening the Zoom App. If the app is closed or reloaded, create a new pairing code
 - The Pro path does not request participant email, so review name-only matches carefully
 
