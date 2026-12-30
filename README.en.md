@@ -1,5 +1,9 @@
-# ZoomCheck English documentation
+# Quorum
 
-The maintained English README is [README.md](README.md).
+Quorum matches your Excel roster to a live Zoom meeting. Review uncertain names, spot duplicate connections and share attendance with staff through one read-only link.
 
-ZoomCheck is now a Windows local web dashboard backed by the official Zoom Dashboard API. The former Avalonia participant-panel automation and unsigned webhook workflow are not part of the shipped application.
+[Download for Windows](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0) · [Project site](https://ianlyoo.github.io/quorum/)
+
+Quorum was formerly ZoomCheck. In v0.8.0, run `ZoomCheck-Setup-x64.exe` and open **ZoomCheck** from the Start menu.
+
+See the [English guide](README.md) for setup, testing and development.

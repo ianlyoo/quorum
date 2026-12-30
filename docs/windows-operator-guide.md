@@ -1,13 +1,15 @@
-# ZoomCheck Windows Operator Guide
+# Quorum for Windows
+
+Version 0.8.0 uses the former name **ZoomCheck** in Windows and in the Zoom app.
 
 ## Beginner workflow
 
 For a detailed Korean live-meeting checklist, see [`windows-live-test-ko.md`](windows-live-test-ko.md).
 
-1. Install `ZoomCheck-Setup-x64.exe`
+1. Install [`ZoomCheck-Setup-x64.exe`](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0)
 2. Double-click the **ZoomCheck** shortcut
-3. Choose Business Server-to-Server OAuth or the Pro Zoom App bridge described in README.ko.md, then open or join the Zoom meeting
-4. Type the meeting ID in ZoomCheck
+3. Choose Business Server-to-Server OAuth or the Pro Zoom App bridge described in the [setup guide](../README.md), then open or join the Zoom meeting
+4. Type the meeting ID in the dashboard
 5. Choose the roster Excel file and click **명단 올리기**
 6. Click **지금 참가자 불러오기**, then enable real-time synchronization
 7. Check the **Review queue** for weak or unmatched names
@@ -23,7 +25,7 @@ If you are running from source instead, install .NET 8 SDK first:
 
 - https://dotnet.microsoft.com/en-us/download/dotnet/8.0
 
-## What ZoomCheck starts automatically
+## What Quorum starts automatically
 
 The installed backend starts the local web dashboard and opens the browser automatically.
 

@@ -1,14 +1,16 @@
-# ZoomCheck Windows 실회의 테스트
+# Quorum 윈도우 실회의 테스트
+
+0.8.0에서는 윈도우와 줌 앱에 이전 이름인 **ZoomCheck**가 표시돼요.
 
 공동호스트 Windows PC에서 Excel 명단과 진행 중인 Zoom 회의 참가자를 공식 API로 대조하는 절차입니다. Business 계정은 Server-to-Server OAuth를, Pro 경로는 회의 내 Zoom App SDK를 사용합니다.
 
 ## 준비
 
-1. GitHub Release에서 `ZoomCheck-Setup-x64.exe`를 받아 설치하거나 portable ZIP을 풉니다.
+1. [GitHub 릴리스](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0)에서 `ZoomCheck-Setup-x64.exe`를 받아 설치하거나 portable ZIP을 풉니다.
 2. Business 모드는 PowerShell에서 `ZOOMCHECK_Zoom__AccountId`, `ZOOMCHECK_Zoom__ClientId`, `ZOOMCHECK_Zoom__ClientSecret`을 설정하고 OAuth 앱에 `dashboard:read:list_meeting_participants:admin` scope를 추가합니다.
 3. Pro 모드는 컴패니언을 열 계정에서 ZoomCheck 앱을 최초 1회 설치·승인합니다. 운영자에게 받은 릴레이 루트 주소를 **설정 → Zoom 앱 (Pro) 페어링 → 내 HTTPS 릴레이 주소**에 저장하고 앱을 완전히 종료·재실행합니다. 새 6자리 코드를 사용하며, 브라우저 새로고침은 앱 재시작을 대신하지 않습니다. 기존 환경 변수도 지원하지만 설정 화면에서 저장한 주소가 우선합니다.
 4. `ZoomCheck.Backend.exe`를 실행합니다. 브라우저에서 `http://127.0.0.1:5078` 대시보드가 열립니다.
-5. 옆 Windows 기기에서 대상 Zoom 회의가 실제로 진행 중인지 확인합니다. ZoomCheck와 Zoom Workplace가 같은 PC에서 실행될 필요는 없습니다.
+5. 옆 Windows 기기에서 대상 Zoom 회의가 실제로 진행 중인지 확인합니다. Quorum과 Zoom Workplace가 같은 PC에서 실행될 필요는 없습니다.
 
 ## 실시간 대조
 
@@ -27,8 +29,8 @@
 
 ## 합격 기준
 
-- Excel 행 수와 ZoomCheck 명단 인원이 같다.
-- Zoom의 현재 참가자가 ZoomCheck의 현재 참석 또는 미매칭 목록에 빠짐없이 나타난다.
+- Excel 행 수와 Quorum 명단 인원이 같다.
+- Zoom의 현재 참가자가 Quorum의 현재 참석 또는 미매칭 목록에 빠짐없이 나타난다.
 - 실제 퇴장/재입장 1회가 각각 이벤트 1건으로 반영된다.
 - 자동 동기화 중 API 오류나 빈 응답이 기존 참석자를 임의로 퇴장 처리하지 않는다.
 - CSV 행 수가 Excel 명단 인원과 같고 상태가 대시보드와 일치한다.

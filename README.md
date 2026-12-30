@@ -1,12 +1,16 @@
-# ZoomCheck
+# Quorum
 
-Windows web dashboard that compares an Excel roster with a live Zoom meeting through either the Business Dashboard API or an in-meeting Zoom App bridge suitable for Pro accounts.
+Quorum matches your Excel roster to a live Zoom meeting. Review uncertain names, spot duplicate connections and share attendance with staff through one read-only link.
+
+[Download for Windows](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0) · [Project site](https://ianlyoo.github.io/quorum/)
+
+Quorum was formerly ZoomCheck. In v0.8.0, run `ZoomCheck-Setup-x64.exe` and open **ZoomCheck** from the Start menu.
 
 [한국어](README.ko.md) · [Español](README.es.md) · [Operator guide](docs/windows-operator-guide.md) · [Code signing policy](CODE_SIGNING.md) · [MIT License](LICENSE)
 
-[![CI](https://github.com/ianlyoo/zoomcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/ianlyoo/zoomcheck/actions/workflows/ci.yml)
-[![Windows build](https://github.com/ianlyoo/zoomcheck/actions/workflows/build-windows-installer.yml/badge.svg)](https://github.com/ianlyoo/zoomcheck/actions/workflows/build-windows-installer.yml)
-[![Latest release](https://img.shields.io/github/v/release/ianlyoo/zoomcheck)](https://github.com/ianlyoo/zoomcheck/releases/latest)
+[![CI](https://github.com/ianlyoo/quorum/actions/workflows/ci.yml/badge.svg)](https://github.com/ianlyoo/quorum/actions/workflows/ci.yml)
+[![Windows build](https://github.com/ianlyoo/quorum/actions/workflows/build-windows-installer.yml/badge.svg)](https://github.com/ianlyoo/quorum/actions/workflows/build-windows-installer.yml)
+[![Latest release](https://img.shields.io/github/v/release/ianlyoo/quorum)](https://github.com/ianlyoo/quorum/releases/latest)
 
 Attendance comes only from official Zoom APIs: Business accounts can use the Dashboard API; Pro deployments can use the official Zoom Apps SDK from a host/co-host's in-meeting app. Both feed the same local matching and attendance engine. The optional [vision module](docs/vision.md), off by default, reads only a region of the operator's own screen (or an image folder) and never clicks, types or otherwise automates Zoom.
 
@@ -52,9 +56,9 @@ Fork this repository and deploy `render.yaml` to **your own Render account**, or
 
 In **Settings → Zoom App (Pro) pairing**, save the root address in **My HTTPS relay URL**. Completely exit ZoomCheck, restart it, and generate a **new pairing code**. Refreshing the browser alone does not apply the setting. The address lives outside the installation folder at `%LOCALAPPDATA%\ZoomCheck\config\appsettings.User.json` and survives updates. Explicitly saved relay settings take precedence over the earlier emergency environment variables; PCs without saved settings continue to use `ZOOMCHECK_ZoomRelay__BaseUrl` as before.
 
-Public installers keep `ZoomRelay.BaseUrl` blank. Without a relay or direct HTTPS address, ZoomCheck refuses to create a code that the companion cannot use. A saved URL change also blocks new pairing until restart. An internal custom build may use `build-installer.ps1 -RelayBaseUrl https://YOUR-RELAY/`, but do not publish that artifact if the URL must remain private. Enable `getSupportedJsApis`, `getMeetingContext`, `getMeetingUUID`, `getUserContext`, `getMeetingParticipants`, `onParticipantChange`, and `setParticipantScreenName` in the Zoom App SDK capabilities. The last capability is optional for attendance but required for changing a participant's live display name. `sendMessageToChat` is also optional; the vision module's live mode needs it to post its non-naming reminder to the meeting chat.
+Public installers keep `ZoomRelay.BaseUrl` blank. Without a relay or direct HTTPS address, Quorum refuses to create a code that the companion cannot use. A saved URL change also blocks new pairing until restart. An internal custom build may use `build-installer.ps1 -RelayBaseUrl https://YOUR-RELAY/`, but do not publish that artifact if the URL must remain private. Enable `getSupportedJsApis`, `getMeetingContext`, `getMeetingUUID`, `getUserContext`, `getMeetingParticipants`, `onParticipantChange`, and `setParticipantScreenName` in the Zoom App SDK capabilities. The last capability is optional for attendance but required for changing a participant's live display name. `sendMessageToChat` is also optional; the vision module's live mode needs it to post its non-naming reminder to the meeting chat.
 
-ZoomCheck checks the runtime role and available APIs instead of assuming the co-host's subscription. The in-meeting user must actually be host/co-host before opening the app and the client must expose `getMeetingParticipants`. The account running the companion must install/approve the app; cross-account or cross-organization testing may require internal distribution or Marketplace test access. Create a new six-digit code for every meeting and after an app reload. The code is single-use and expires after ten minutes.
+Quorum checks the runtime role and available APIs instead of assuming the co-host's subscription. The in-meeting user must actually be host/co-host before opening the app and the client must expose `getMeetingParticipants`. The account running the companion must install/approve the app; cross-account or cross-organization testing may require internal distribution or Marketplace test access. Create a new six-digit code for every meeting and after an app reload. The code is single-use and expires after ten minutes.
 
 End users install/approve ZoomCheck once. Per meeting they upload Excel, become host/co-host, create a six-digit code, and enter it in Apps → ZoomCheck. The code is single-use, expires after ten minutes, and is rendezvous-only—not an encryption key. Participant UUID, display name, and meeting role stay end-to-end encrypted and are stored only by the local Windows app. The existing direct HTTPS bridge (`ZOOMCHECK_ZoomApp__HomeUrl`) and Business Dashboard API remain available as fallback modes.
 
@@ -102,7 +106,7 @@ flowchart LR
 | `src/ZoomCheck.Relay` | Stateless ciphertext relay and Zoom companion |
 | `src/ZoomCheck.Vision` | Optional vision module: frame sources, model adapters, advisory policy, dispatch, audit log |
 
-The live endpoint is `GET /v2/metrics/meetings/{meetingId}/participants?type=live`. ZoomCheck follows pagination, retries one short `429 Retry-After`, and accepts only participants whose status is `in_meeting`.
+The live endpoint is `GET /v2/metrics/meetings/{meetingId}/participants?type=live`. Quorum follows pagination, retries one short `429 Retry-After`, and accepts only participants whose status is `in_meeting`.
 
 ## Development
 
@@ -133,7 +137,7 @@ Update assets contain no operator-specific Render URL, Zoom app ID, OAuth URL, o
 
 ## Responsible use
 
-Attendance data is sensitive. Verify ambiguous matches and the exported CSV before using it as an official record. ZoomCheck stores its database locally and does not guarantee attendance accuracy.
+Attendance data is sensitive. Verify ambiguous matches and the exported CSV before using it as an official record. Quorum stores its database locally and does not guarantee attendance accuracy.
 
 The vision module is a clean-room re-implementation of a separate tool the maintainer built with Jev and used in production during a national medical society's mandatory online training; it has been tested only on synthetic frames and its accuracy has not been measured. If you turn it on, tell participants first: see [privacy and consent](docs/vision.md#privacy-and-consent) for a notice template.
 

@@ -1,12 +1,16 @@
-# ZoomCheck
+# Quorum
 
-Panel web para Windows que coteja un padrón en Excel con los participantes de una reunión de Zoom en vivo, ya sea a través de la API Business Dashboard o mediante un puente complementario de Zoom App adecuado para cuentas Pro.
+Quorum compara tu lista de Excel con los participantes de una reunión de Zoom en vivo. Puedes revisar nombres dudosos, detectar conexiones duplicadas y compartir la asistencia con el equipo mediante un enlace de solo lectura.
+
+[Descargar para Windows](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0) · [Sitio del proyecto](https://ianlyoo.github.io/quorum/)
+
+Quorum antes se llamaba ZoomCheck. En la versión 0.8.0, ejecuta `ZoomCheck-Setup-x64.exe` y abre **ZoomCheck** desde el menú Inicio.
 
 [English](README.md) · [한국어](README.ko.md) · [Guía de operador](docs/windows-operator-guide.md) · [Code signing policy](CODE_SIGNING.md) · [Licencia MIT](LICENSE)
 
-[![CI](https://github.com/ianlyoo/zoomcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/ianlyoo/zoomcheck/actions/workflows/ci.yml)
-[![Windows build](https://github.com/ianlyoo/zoomcheck/actions/workflows/build-windows-installer.yml/badge.svg)](https://github.com/ianlyoo/zoomcheck/actions/workflows/build-windows-installer.yml)
-[![Latest release](https://img.shields.io/github/v/release/ianlyoo/zoomcheck)](https://github.com/ianlyoo/zoomcheck/releases/latest)
+[![CI](https://github.com/ianlyoo/quorum/actions/workflows/ci.yml/badge.svg)](https://github.com/ianlyoo/quorum/actions/workflows/ci.yml)
+[![Windows build](https://github.com/ianlyoo/quorum/actions/workflows/build-windows-installer.yml/badge.svg)](https://github.com/ianlyoo/quorum/actions/workflows/build-windows-installer.yml)
+[![Latest release](https://img.shields.io/github/v/release/ianlyoo/quorum)](https://github.com/ianlyoo/quorum/releases/latest)
 
 La asistencia se obtiene solo de las API oficiales de Zoom. Las cuentas Business pueden utilizar la API oficial de Dashboard; las implementaciones Pro pueden usar el Zoom Apps SDK oficial desde una aplicación integrada operada por el anfitrión o coanfitrión. Ambas vías alimentan el mismo motor local de conciliación y asistencia. El [módulo de visión](docs/vision.md) opcional, desactivado por defecto, solo lee una región de la propia pantalla del operador (o una carpeta de imágenes) y nunca hace clic, escribe ni automatiza Zoom de ninguna otra forma.
 

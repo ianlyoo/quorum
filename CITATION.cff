@@ -1,19 +1,19 @@
 # This file is for citation metadata — https://citation-file-format.github.io/
 cff-version: 1.2.0
-message: "If you use zoomcheck, please cite it as below."
-title: "zoomcheck"
-abstract: "Zoom attendance dashboard — match rosters with review queue and webhook-ready backend for large meeting automation."
-version: 0.1.0
-date-released: 2026-08-26
+message: "If you use Quorum, please cite it as below."
+title: "Quorum"
+abstract: "Match an Excel roster to a live Zoom meeting, review uncertain names and share attendance with staff through one read-only link."
+version: 0.8.0
+date-released: 2026-12-13
 license: MIT
 type: software
 authors:
   - family-names: "Lyoo"
     given-names: "Ian"
     alias: "ianlyoo"
-repository-code: "https://github.com/ianlyoo/zoomcheck"
-url: "https://github.com/ianlyoo/zoomcheck"
-homepage: "https://ianlyoo.github.io/zoomcheck/"
+repository-code: "https://github.com/ianlyoo/quorum"
+url: "https://github.com/ianlyoo/quorum"
+homepage: "https://ianlyoo.github.io/quorum/"
 keywords:
   - attendance
   - csharp
@@ -23,13 +23,13 @@ keywords:
   - education-tools
   - meeting-automation
   - roster-matching
-  - webhook
+  - live-attendance
   - workflow-automation
   - zoom
 identifiers:
   - type: url
-    value: "https://github.com/ianlyoo/zoomcheck"
+    value: "https://github.com/ianlyoo/quorum"
     description: "GitHub repository"
   - type: url
-    value: "https://ianlyoo.github.io/zoomcheck/"
+    value: "https://ianlyoo.github.io/quorum/"
     description: "GitHub Pages"
