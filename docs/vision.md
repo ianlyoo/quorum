@@ -4,7 +4,7 @@
 
 **Status:** off by default · experimental · clean-room re-implementation · tested on synthetic frames only · accuracy not measured.
 
-The vision module helps one operator watch a large Zoom class. While it is on, ZoomCheck takes a still frame every few seconds from the Zoom gallery on the operator's own screen, or from a folder of images. A vision model you choose reads each tile's name label and says what is visible: a person, an empty seat, a camera that is off, or "can't tell". Names are matched to the roster with the same matcher the attendance board uses. When a state lasts, ZoomCheck drafts a short reminder. By default it only records what it would have sent.
+The vision module helps one operator watch a large Zoom class. While it is on, Quorum takes a still frame every few seconds from the Zoom gallery on the operator's own screen, or from a folder of images. A vision model you choose reads each tile's name label and says what is visible: a person, an empty seat, a camera that is off, or "can't tell". Names are matched to the roster with the same matcher the attendance board uses. When a state lasts, Quorum drafts a short reminder. By default it only records what it would have sent.
 
 ## What it never does
 
@@ -45,7 +45,7 @@ Each sample runs these steps in order:
 2. **Read.** The frame goes to the reader endpoint as a `data:` URI. The reply must be JSON: `{"tiles":[{"row","column","name","state","confidence"}]}`. A reply that does not parse fails the whole frame. An unknown state, or a missing or out-of-range confidence, becomes `unreadable`.
 3. **Classify (optional).** With the Jev classifier, each tile becomes one typed `choice` question: the tile's position and label text, with the configured states as choices. Jev returns a choice and a probability for each tile.
 4. **Discard.** The frame buffer is zeroed.
-5. **Match.** Each label is matched locally through ZoomCheck's roster matcher: exact name, saved alias, or the safe Korean reordering (`영인 유` → `유영인`). Ambiguous, fuzzy or unmatched labels never lead to a message. If one person appears in two tiles, a confident "present" wins.
+5. **Match.** Each label is matched locally through Quorum's roster matcher: exact name, saved alias, or the safe Korean reordering (`영인 유` → `유영인`). Ambiguous, fuzzy or unmatched labels never lead to a message. If one person appears in two tiles, a confident "present" wins.
 6. **Decide.** The policy below decides for each person.
 7. **Dispatch and audit.** Every decision, and every held-back reminder with its reason, is written to the audit log.
 
@@ -81,13 +81,13 @@ Restart ZoomCheck after setting them. No key is needed for a model on this PC (`
 1. **Tell participants first.** Use the [notice template](#notice-template) in the course invitation and again at the start of the session.
 2. Enter the meeting ID and upload the Excel roster as usual.
 3. Open **Vision assist** in the dashboard and choose a source:
-   - **Screen region (Windows):** put Zoom in gallery view on the screen where ZoomCheck runs, enter the rectangle in screen pixels (x, y, width, height) or leave all four empty for the whole main screen, and press **Preview** to check it. The preview is shown once and not stored.
+   - **Screen region (Windows):** put Zoom in gallery view on the screen where Quorum runs, enter the rectangle in screen pixels (x, y, width, height) or leave all four empty for the whole main screen, and press **Preview** to check it. The preview is shown once and not stored.
    - **Image folder:** PNG or JPEG files of 4 MB or less (export at 1280 px or less).
 4. Pick a preset or enter an endpoint. Confirm that participants were told. If a model host is not this PC, acknowledge that frames go to that host.
 5. Start in **Dry run** and watch the **Log** tab. Switch to **Operator queue** to get one draft per person with a copy button. Use **Live broadcast** only after turning on its own confirmation, with the ZoomCheck Zoom App paired and `sendMessageToChat` enabled in its Marketplace configuration.
 6. **Pause** during breaks: no frames are captured while paused. **Turn off** at the end.
 
-Only tiles visible in the captured region are checked. With more participants than one gallery page shows, page through the gallery in Zoom yourself; ZoomCheck does not page Zoom for you.
+Only tiles visible in the captured region are checked. With more participants than one gallery page shows, page through the gallery in Zoom yourself; Quorum does not page Zoom for you.
 
 ## Settings file
 
@@ -152,7 +152,7 @@ English reminders, keeping the shipped descriptions:
 
 ## Audit log
 
-Every session start (with the operator's confirmation that participants were told), mode change, pause, sample, decision and operator action is a row in the `vision_audit` table of `%LOCALAPPDATA%\ZoomCheck\data\zoomcheck.db`. Each row holds the time, session, meeting, person, state, probability, rule, mode, message text, operator action, model ID and prompt version. It holds no images and no keys. Database triggers reject `UPDATE` and `DELETE`, so the application cannot rewrite history. The one exception is retention: rows older than `AuditRetentionDays` (default 30 days) are deleted automatically when ZoomCheck starts and once a day. Set it to the period you promise in your notice. The same database file holds rosters and attendance records, so do not delete the file to clear the vision log.
+Every session start (with the operator's confirmation that participants were told), mode change, pause, sample, decision and operator action is a row in the `vision_audit` table of `%LOCALAPPDATA%\ZoomCheck\data\zoomcheck.db`. Each row holds the time, session, meeting, person, state, probability, rule, mode, message text, operator action, model ID and prompt version. It holds no images and no keys. Database triggers reject `UPDATE` and `DELETE`, so the application cannot rewrite history. The one exception is retention: rows older than `AuditRetentionDays` (default 30 days) are deleted automatically when Quorum starts and once a day. Set it to the period you promise in your notice. The same database file holds rosters and attendance records, so do not delete the file to clear the vision log.
 
 ## Privacy and consent
 
@@ -168,9 +168,9 @@ Inferring emotions in education is prohibited in the EU by the AI Act, Article 5
 
 Replace the blanks. If you change `AuditRetentionDays`, change the number of days to match.
 
-> 이번 교육은 출석 확인을 위해 카메라를 켜고 참여하셔야 합니다. 운영자는 ZoomCheck의 카메라 상태 확인 기능으로 갤러리 화면을 약 20초마다 확인합니다. 확인하는 것은 화면에 보이는 이름표와 '화면에 사람이 있는지, 카메라가 켜져 있는지'뿐이며, 얼굴 인식이나 표정·집중도 판단은 하지 않습니다. 화면 이미지는 판정 직후 지우고 저장하지 않습니다. 판정에는 외부 AI 서비스(〇〇)를 사용하며, 이미지가 해외 서버에서 처리될 수 있습니다. 판정 기록(시각, 이름, 상태)은 운영자 PC에만 저장되며 30일이 지나면 자동으로 지워집니다. 카메라가 꺼져 있거나 화면에 보이지 않으면 안내 메시지를 받을 수 있습니다. 문의: 〇〇〇
+> 이번 교육은 출석 확인을 위해 카메라를 켜고 참여하셔야 합니다. 운영자는 Quorum의 카메라 상태 확인 기능으로 갤러리 화면을 약 20초마다 확인합니다. 확인하는 것은 화면에 보이는 이름표와 '화면에 사람이 있는지, 카메라가 켜져 있는지'뿐이며, 얼굴 인식이나 표정·집중도 판단은 하지 않습니다. 화면 이미지는 판정 직후 지우고 저장하지 않습니다. 판정에는 외부 AI 서비스(〇〇)를 사용하며, 이미지가 해외 서버에서 처리될 수 있습니다. 판정 기록(시각, 이름, 상태)은 운영자 PC에만 저장되며 30일이 지나면 자동으로 지워집니다. 카메라가 꺼져 있거나 화면에 보이지 않으면 안내 메시지를 받을 수 있습니다. 문의: 〇〇〇
 
-> This course requires your camera to be on for attendance. The organiser uses ZoomCheck's camera status check to look at the gallery about every 20 seconds. It reads only the name label and whether a person is in the frame and the camera is on. It does not recognise faces or judge expressions or attention. Images are deleted right after each check and never stored. The check uses an outside AI service (___), and images may be processed on servers abroad. Check records (time, name, state) are stored only on the organiser's PC and deleted automatically after 30 days. If your camera is off or you are out of frame, you may receive a reminder. Contact: ___
+> This course requires your camera to be on for attendance. The organiser uses Quorum's camera status check to look at the gallery about every 20 seconds. It reads only the name label and whether a person is in the frame and the camera is on. It does not recognise faces or judge expressions or attention. Images are deleted right after each check and never stored. The check uses an outside AI service (___), and images may be processed on servers abroad. Check records (time, name, state) are stored only on the organiser's PC and deleted automatically after 30 days. If your camera is off or you are out of frame, you may receive a reminder. Contact: ___
 
 ## Synthetic gallery
 
@@ -182,7 +182,7 @@ Replace the blanks. If you change `AuditRetentionDays`, change the number of day
 - **Screen capture is experimental.** It needs a real Windows desktop check; until then, the image folder is the primary source. CI runs a GDI capture test on a Windows runner.
 - **Live broadcast is unverified in a real meeting.** Whether Zoom shows a confirmation dialog when an app calls `sendMessageToChat` during a meeting has not been tested.
 - **Zoom's own photo API is not used.** `takeParticipantPhoto` in the Zoom Apps SDK (host or co-host, fewer than 50 participants per call) could become a consented source later. It is not built.
-- One session per ZoomCheck instance; only visible tiles are checked.
+- One session per Quorum instance; only visible tiles are checked.
 
 ## Tests
 

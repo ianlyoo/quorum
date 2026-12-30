@@ -24,7 +24,7 @@
 
 ## 실행과 검증
 
-- [v0.6.2 릴리스](https://github.com/ianlyoo/zoomcheck/releases/tag/v0.6.2)에서 설치 프로그램, portable ZIP과 `SHA256SUMS.txt`를 받습니다.
+- [v0.6.2 릴리스](https://github.com/ianlyoo/quorum/releases/tag/v0.6.2)에서 설치 프로그램, portable ZIP과 `SHA256SUMS.txt`를 받습니다.
 - ZIP 전체를 새 폴더에 풀고 `ZoomCheck.Backend.exe`를 실행합니다. 기존 프로그램은 먼저 종료합니다. 별도 .NET 설치는 필요 없습니다.
 - 기본 DB 경로는 기존과 같은 `%LOCALAPPDATA%\ZoomCheck\data\zoomcheck.db`입니다. 이번 기능은 테이블을 추가하는 방식으로 저장됩니다.
 - 자동화 검사 **533개 통과**: .NET 473개 + 대시보드 JavaScript 60개.

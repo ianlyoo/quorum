@@ -8,7 +8,7 @@ $env:ZOOMCHECK_Update__Enabled = 'false'
 $env:ZOOMCHECK_Dashboard__OpenBrowserOnStart = 'false'
 $root = 'http://127.0.0.1:5078'
 $old = Join-Path $env:RUNNER_TEMP 'ZoomCheck-0.8.0.exe'
-Invoke-WebRequest 'https://github.com/ianlyoo/zoomcheck/releases/download/v0.8.0/ZoomCheck-Setup-x64.exe' -OutFile $old
+Invoke-WebRequest 'https://github.com/ianlyoo/quorum/releases/download/v0.8.0/ZoomCheck-Setup-x64.exe' -OutFile $old
 if ((Get-FileHash $old).Hash -ne '47d604044773aa395ea43c4c46775d5fb2f489215a13b6e055605d1d16039a3e') {
     throw 'Unexpected v0.8.0 installer hash.'
 }
