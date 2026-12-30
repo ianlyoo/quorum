@@ -22,7 +22,7 @@ Multi-factor authentication (MFA) is required for repository and SignPath accoun
 ## Installation and uninstallation
 
 - `ZoomCheck-Setup-x64.exe` installs per-user (`PrivilegesRequired=lowest`) using Inno Setup and does not modify system-wide configuration silently.
-- To uninstall Quorum v0.8.0, use Windows **Settings → Apps → Installed apps** (or **Add or remove programs**) and select **ZoomCheck**. Local user data stored under `%LOCALAPPDATA%\ZoomCheck` can be removed manually if desired.
+- To uninstall Quorum, use Windows **Settings → Apps → Installed apps** (or **Add or remove programs**) and select **Quorum** (**ZoomCheck** in v0.8.0). Local user data stored under `%LOCALAPPDATA%\ZoomCheck` can be removed manually if desired.
 
 ## Privacy policy
 

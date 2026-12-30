@@ -1,12 +1,12 @@
 # Quorum 윈도우 실회의 테스트
 
-0.8.0에서는 윈도우와 줌 앱에 이전 이름인 **ZoomCheck**가 표시돼요.
+윈도우 바로 가기는 0.8.1부터 **Quorum**이에요. 줌 앱과 0.8.0 바로 가기에는 이전 이름인 **ZoomCheck**가 표시돼요.
 
 공동호스트 Windows PC에서 Excel 명단과 진행 중인 Zoom 회의 참가자를 공식 API로 대조하는 절차입니다. Business 계정은 Server-to-Server OAuth를, Pro 경로는 회의 내 Zoom App SDK를 사용합니다.
 
 ## 준비
 
-1. [GitHub 릴리스](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0)에서 `ZoomCheck-Setup-x64.exe`를 받아 설치하거나 portable ZIP을 풉니다.
+1. [GitHub 릴리스](https://github.com/ianlyoo/quorum/releases/latest)에서 `ZoomCheck-Setup-x64.exe`를 받아 설치하거나 portable ZIP을 풉니다.
 2. Business 모드는 PowerShell에서 `ZOOMCHECK_Zoom__AccountId`, `ZOOMCHECK_Zoom__ClientId`, `ZOOMCHECK_Zoom__ClientSecret`을 설정하고 OAuth 앱에 `dashboard:read:list_meeting_participants:admin` scope를 추가합니다.
 3. Pro 모드는 컴패니언을 열 계정에서 ZoomCheck 앱을 최초 1회 설치·승인합니다. 운영자에게 받은 릴레이 루트 주소를 **설정 → Zoom 앱 (Pro) 페어링 → 내 HTTPS 릴레이 주소**에 저장하고 앱을 완전히 종료·재실행합니다. 새 6자리 코드를 사용하며, 브라우저 새로고침은 앱 재시작을 대신하지 않습니다. 기존 환경 변수도 지원하지만 설정 화면에서 저장한 주소가 우선합니다.
 4. `ZoomCheck.Backend.exe`를 실행합니다. 브라우저에서 `http://127.0.0.1:5078` 대시보드가 열립니다.

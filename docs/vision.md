@@ -72,7 +72,7 @@ The operator picks one preset in the panel and can edit every field. None is app
 [Environment]::SetEnvironmentVariable("ZOOMCHECK_Vision__ClassifierApiKey", "YOUR_CLASSIFIER_KEY", "User")
 ```
 
-Restart ZoomCheck after setting them. No key is needed for a model on this PC (`ollama-local`) or for the free OpenCode Zen models in `opencode-zen-jev`, which work anonymously within OpenCode's free usage limit; when that limit is reached, samples fail and every tile reads "can't tell" until it resets. Free model tiers may log inputs or use them for training. Check the provider's terms; for real participants, prefer a provider under contract or a local model.
+Restart Quorum after setting them. No key is needed for a model on this PC (`ollama-local`) or for the free OpenCode Zen models in `opencode-zen-jev`, which work anonymously within OpenCode's free usage limit; when that limit is reached, samples fail and every tile reads "can't tell" until it resets. Free model tiers may log inputs or use them for training. Check the provider's terms; for real participants, prefer a provider under contract or a local model.
 
 **Live check (2026-11-27):** the [synthetic gallery](#synthetic-gallery) ran end to end against real models, with Gemini 3.8 Flash (Google's OpenAI-compatible endpoint) reading the labels and `jev-1.13-free` classifying. All twelve labels were read and eleven matched the roster; the device tile "iPad (2)" correctly stayed unmatched. Reminders were drafted for the camera-off and away tiles after two consistent samples. The Gemini free tier (the reader) returned HTTP 503 four times in two runs; each time every tile became "can't tell" and no reminder went out, as designed. Samples took 7–37 s. A later recorded run used `gemini-3-flash-preview` after Gemini 3.8 Flash's free daily quota (20 requests) ran out, at 5–7 s per sample. Keep the interval at 20 s or more on free tiers. This shows the request formats work; it is not an accuracy measurement.
 
@@ -91,7 +91,7 @@ Only tiles visible in the captured region are checked. With more participants th
 
 ## Settings file
 
-Policy, states and the log's retention period live in **`%LOCALAPPDATA%\ZoomCheck\config\vision.json`**. Create the file if it does not exist. It holds only the vision settings, survives updates, and wins over environment variables. Restart ZoomCheck after editing it. If the file is not valid JSON or a state is invalid, the panel shows the problem and no session starts until it is fixed. API keys never go in this file.
+Policy, states and the log's retention period live in **`%LOCALAPPDATA%\ZoomCheck\config\vision.json`**. Create the file if it does not exist. It holds only the vision settings, survives updates, and wins over environment variables. Restart Quorum after editing it. If the file is not valid JSON or a state is invalid, the panel shows the problem and no session starts until it is fixed. API keys never go in this file.
 
 ```json
 {

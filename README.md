@@ -2,9 +2,9 @@
 
 Quorum matches your Excel roster to a live Zoom meeting. Review uncertain names, spot duplicate connections and share attendance with staff through one read-only link.
 
-[Download for Windows](https://github.com/ianlyoo/quorum/releases/tag/v0.8.0) · [Project site](https://ianlyoo.github.io/quorum/)
+[Download for Windows](https://github.com/ianlyoo/quorum/releases/latest) · [Project site](https://ianlyoo.github.io/quorum/)
 
-Quorum was formerly ZoomCheck. In v0.8.0, run `ZoomCheck-Setup-x64.exe` and open **ZoomCheck** from the Start menu.
+Run `ZoomCheck-Setup-x64.exe` and open **Quorum** from the Start menu. In v0.8.0, the shortcut uses the former name **ZoomCheck**.
 
 [한국어](README.ko.md) · [Español](README.es.md) · [Operator guide](docs/windows-operator-guide.md) · [Code signing policy](CODE_SIGNING.md) · [MIT License](LICENSE)
 
@@ -40,7 +40,7 @@ Attendance comes only from official Zoom APIs: Business accounts can use the Das
 
 A co-host role by itself does **not** grant API access. A Zoom account owner or admin must create and activate a Server-to-Server OAuth app for the account that owns the meeting. Add the granular scope `dashboard:read:list_meeting_participants:admin`; classic apps use `dashboard_meetings:read:admin`. The account must also have access to the Zoom Dashboard API.
 
-Set these as Windows user environment variables, then restart ZoomCheck:
+Set these as Windows user environment variables, then restart Quorum:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("ZOOMCHECK_Zoom__AccountId", "YOUR_ACCOUNT_ID", "User")
@@ -54,7 +54,7 @@ Credentials are never bundled in source, the installer, or the portable archive.
 
 Fork this repository and deploy `render.yaml` to **your own Render account**, or deploy `src/ZoomCheck.Relay` to an HTTPS server you control. Public source and GitHub Releases intentionally contain no maintainer-specific relay URL. Configure the Zoom General App Home/Redirect/Allow List as `https://YOUR-RELAY/zoom-app/`, then set that base URL on each Windows PC. The relay holds only ciphertext, public keys, and short-lived in-memory sessions; P-256 ECDH + HKDF-SHA256 derives directional AES-256-GCM keys that the relay never receives.
 
-In **Settings → Zoom App (Pro) pairing**, save the root address in **My HTTPS relay URL**. Completely exit ZoomCheck, restart it, and generate a **new pairing code**. Refreshing the browser alone does not apply the setting. The address lives outside the installation folder at `%LOCALAPPDATA%\ZoomCheck\config\appsettings.User.json` and survives updates. Explicitly saved relay settings take precedence over the earlier emergency environment variables; PCs without saved settings continue to use `ZOOMCHECK_ZoomRelay__BaseUrl` as before.
+In **Settings → Zoom App (Pro) pairing**, save the root address in **My HTTPS relay URL**. Completely exit Quorum, restart it, and generate a **new pairing code**. Refreshing the browser alone does not apply the setting. The address lives outside the installation folder at `%LOCALAPPDATA%\ZoomCheck\config\appsettings.User.json` and survives updates. Explicitly saved relay settings take precedence over the earlier emergency environment variables; PCs without saved settings continue to use `ZOOMCHECK_ZoomRelay__BaseUrl` as before.
 
 Public installers keep `ZoomRelay.BaseUrl` blank. Without a relay or direct HTTPS address, Quorum refuses to create a code that the companion cannot use. A saved URL change also blocks new pairing until restart. An internal custom build may use `build-installer.ps1 -RelayBaseUrl https://YOUR-RELAY/`, but do not publish that artifact if the URL must remain private. Enable `getSupportedJsApis`, `getMeetingContext`, `getMeetingUUID`, `getUserContext`, `getMeetingParticipants`, `onParticipantChange`, and `setParticipantScreenName` in the Zoom App SDK capabilities. The last capability is optional for attendance but required for changing a participant's live display name. `sendMessageToChat` is also optional; the vision module's live mode needs it to post its non-naming reminder to the meeting chat.
 
@@ -66,7 +66,7 @@ The Zoom Apps SDK does not expose other participants' camera on/off state to thi
 
 ## Use during a meeting
 
-1. Install and launch ZoomCheck; the local dashboard opens in the default browser.
+1. Install and launch Quorum; the local dashboard opens in the default browser.
 2. Enter the live meeting ID and upload an Excel roster with a name and an ID column.
 3. Select **Sync Zoom participants now** and verify the current count.
 4. Enable automatic sync; 10 seconds is the recommended default.
